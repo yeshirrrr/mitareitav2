@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Index</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #000000, #0c0000);
+            color: #f5f5f5;
+            margin: 0;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gifRotator {
+            0% { background-image: url('https://i.makeagif.com/media/12-29-2017/_L22fg.gif'); }
+            50% { background-image: url('https://64.media.tumblr.com/8965a819a881db52ad0f70ddb6a870f0/tumblr_nwe3mvCZWp1ufcygco3_400.gifv'); }
+            100% { background-image: url('https://i.makeagif.com/media/4-07-2017/suzbeV.gif'); }
+        }
+
+        body {
+            animation: gifRotator 6s infinite;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .opacity-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        #logo {
+            position: relative;
+            z-index: 2;
+            width: 450px;
+            height: auto;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out;
+            animation-delay: 0.5s;
+            animation-fill-mode: forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        #inicio-button {
+    position: relative;
+    display: inline-block;
+    padding: 15px 35px;
+    background: transparent; /* Fondo completamente transparente */
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    border: 2px solid #ff3232;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.7);
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    animation: fadeIn 1s ease-out;
+    animation-delay: 1.5s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+#inicio-button:hover {
+    background-color: rgba(255, 50, 50, 0.3); /* Color rojo translúcido en hover */
+    border-color: #ffffff;
+    box-shadow: 0 6px 14px rgba(255, 0, 0, 0.9);
+    transform: scale(1.1);
+}
+
+        #footer-text {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #ffffff;
+            text-align: center;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+            animation-delay: 2.5s;
+            animation-fill-mode: forwards;
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+    body {
+        padding: 20px;
+        height: auto;
+        overflow-y: auto;
+    }
+
+    #logo {
+        width: 80%;
+    }
+
+    #inicio-button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    #footer-text {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    #logo {
+        width: 90%;
+        margin-bottom: 15px;
+    }
+
+    #inicio-button {
+        width: 100%;
+        font-size: 1rem;
+        padding: 12px 0;
+    }
+
+    #footer-text {
+        font-size: 0.8rem;
+        padding: 10px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <img id="logo" src="https://images.tmstor.es/threedaysgrace/head_bg.png?id=6ffee6c88f4f326fa45d5cd2fe7b175f" alt="Three Days Grace Logo">
+    <div class="opacity-layer"></div>
+    <button id="inicio-button" onclick="window.location.href='Inicio.html'">Inicio</button>
+    <div id="footer-text">Página dedicada a la banda Three Days Grace <br> by Diego Alejandro</div>
+</body>
+</html>

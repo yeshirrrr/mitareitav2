@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canciones Destacadas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+    #featured-title h2 {
+        font-size: 2.5rem;
+        color: #ff3232; 
+        margin: 0;
+    }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #1a1a1a;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #f5f5f5;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: #ff3232;
+            border-bottom: 2px solid #ff3232;
+        }
+
+        #featured-title {
+            display: flex;
+            align-items: center;
+            margin: 140px 20px 40px 20px; /* Espaciado adicional */
+        }
+
+        #featured-title a img {
+            width: 300px; /* Ajuste del tamaño del logo */
+            height: auto;
+            margin-right: 20px; /* Separación entre logo y texto */
+        }
+
+        .featured-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            justify-items: center;
+            padding-top: 20px;
+        }
+
+        .song {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            background-color: #1a1a1a;
+            color: #f5f5f5;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+
+        .song:hover {
+            transform: scale(1.05);
+        }
+
+        .song img {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .song h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            color: #ff3232;
+            transition: color 0.3s;
+        }
+
+        .song h3:hover {
+            color: #f5f5f5;
+        }
+
+        .song .lyrics {
+            display: none;
+            margin: 20px 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #ccc;
+            display: none;
+        }
+
+        .song iframe {
+            width: 100%;
+            height: 315px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+/* Ajuste para que la navbar no tape el contenido */
+body {
+    padding-top: 70px; /* Altura de la navbar */
+}
+
+/* Responsive sin hamburguesa */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    nav a {
+        display: block;
+        margin: 5px 10px;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    #featured-title {
+        flex-direction: column;
+        align-items: center;
+        margin: 100px 10px 30px 10px;
+        text-align: center;
+    }
+
+    #featured-title a img {
+        width: 200px;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .featured-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+    }
+
+    .song iframe {
+        height: 200px;
+    }
+
+    .song img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #featured-title h2 {
+        font-size: 2rem;
+    }
+
+    .song {
+        padding: 15px;
+    }
+
+    .song .lyrics {
+        font-size: 0.95rem;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="discografia.html">Discografía</a>
+        <a href="destacadas.html">Canciones Destacadas</a>
+    </nav>
+    <section id="featured-title">
+        <a href="index.html">
+            <img src="https://images.tmstor.es/threedaysgrace/head_bg.png?id=6ffee6c88f4f326fa45d5cd2fe7b175f" alt="Logo de Three Days Grace">
+        </a>
+        <h2>Canciones Destacadas</h2>
+    </section>
+    <section class="featured-container">
+        <!-- Canción 1 -->
+        <div class="song">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/6b/67/1f/6b671f4f-106b-9a41-e297-68ab4a492a16/dj.dztjnlku.jpg/1200x1200bb.jpg" alt="Three Days Grace Album Cover">
+            <h3 onclick="toggleLyrics(this)">I Hate Everything About You</h3>
+            <p><strong>Álbum:</strong> Three Days Grace</p>
+            <p><strong>Fecha de lanzamiento:</strong> 22 de julio de 2003</p>
+            <div class="lyrics">
+                <p><i><p>Every time we lie awake<br> 
+                    After every hit we take<br> 
+                    Every feeling that I get<br> 
+                    But I haven't missed you yet</p>  
+                    
+                    <p>Every roommate kept awake<br> 
+                    By every sigh and scream we make<br> 
+                    All the feelings that I get<br> 
+                    But I still don't miss you yet</p>  
+                    
+                    <p>Only when I stop to think about it</p>  
+                    
+                    <p>I hate everything about you<br> 
+                    Why do I love you?<br> 
+                    I hate everything about you<br> 
+                    Why do I love you?</p>  
+                    
+                    <p>Every time we lie awake<br> 
+                    After every hit we take<br> 
+                    Every feeling that I get<br> 
+                    But I haven't missed you yet</p>  
+                    
+                    <p>Only when I stop to think about it</p>  
+                    
+                    <p>I hate everything about you<br> 
+                    Why do I love you?<br> 
+                    I hate everything about you<br> 
+                    Why do I love you?</p>  
+                    
+                    <p>Only when I stop to think about you<br> 
+                    I know<br> 
+                    Only when you stop to think about me<br> 
+                    Do you know?</p>  
+                    
+                    <p>I hate everything about you<br> 
+                    Why do I love you?<br> 
+                    You hate everything about me<br> 
+                    Why do you love me?</p>  
+                    
+                    <p>I hate<br> 
+                    You hate<br> 
+                    I hate<br> 
+                    You love me</p>  
+                    
+                    <p>I hate everything about you<br> 
+                    Why do I love you?</p></i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - I Hate Everything About You.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 2 -->
+        <div class="song">
+            <img src="https://i.scdn.co/image/ab67616d0000b2739dcf31d6b5eb82fa24de783a" alt="One-X Album Cover">
+            <h3 onclick="toggleLyrics(this)">Animal I Have Become</h3>
+            <p><strong>Álbum:</strong> One-X</p>
+            <p><strong>Fecha de lanzamiento:</strong> 13 de junio de 2006</p>
+            <div class="lyrics">
+                <p><i><p>I can't escape this hell<br>
+                    So many times i've tried<br>
+                    But i'm still caged inside<br>
+                    Somebody get me through this nightmare<br>
+                    I can't control myself</p>
+                    
+                    <p>So what if you can see the darkest side of me?<br>
+                    No one will ever change this animal I have become<br>
+                    Help me believe it's not the real me<br>
+                    Somebody help me tame this animal<br>
+                    (This animal, this animal)</p>
+                    
+                    <p>I can't escape myself<br>
+                    (I can't escape myself)<br>
+                    So many times i've lied<br>
+                    (So many times i've lied)<br>
+                    But there's still rage inside<br>
+                    Somebody get me through this nightmare<br>
+                    I can't control myself</p>
+                    
+                    <p>So what if you can see the darkest side of me?<br>
+                    No one will ever change this animal I have become<br>
+                    Help me believe it's not the real me<br>
+                    Somebody help me tame this animal I have become<br>
+                    Help me believe it's not the real me<br>
+                    Somebody help me tame this animal</p>
+                    
+                    <p>Somebody help me through this nightmare<br>
+                    I can't control myself<br>
+                    Somebody wake me from this nightmare<br>
+                    I can't escape this hell</p>
+                    
+                    <p>(This animal, this animal, this animal, this animal, this animal, this animal, this animal)</p>
+                    
+                    <p>So what if you can see the darkest side of me?<br>
+                    No one will ever change this animal I have become<br>
+                    Help me believe it's not the real me<br>
+                    Somebody help me tame this animal I have become<br>
+                    Help me believe it's not the real me<br>
+                    Somebody help me tame this animal<br>
+                    (This animal I have become)</p></i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Animal I Have Become.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 3 -->
+        <div class="song">
+            <img src="https://i.scdn.co/image/ab67616d0000b2739dcf31d6b5eb82fa24de783a" alt="Life Starts Now Album Cover">
+            <h3 onclick="toggleLyrics(this)">Riot</h3>
+            <p><strong>Álbum:</strong> One-X</p>
+            <p><strong>Fecha de lanzamiento:</strong> 13 de junio de 2006</p>
+            <div class="lyrics">
+                <p><i><p>If you feel so empty<br>
+                    So used up, so let down<br>
+                    If you feel so angry<br>
+                    So ripped off so stepped on<br>
+                    You're not the only one<br>
+                    Refusing to back down<br>
+                    You're not the only one<br>
+                    So get up</p>
+                    
+                    <p>Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot</p>
+                    
+                    <p>If you feel so filthy<br>
+                    So dirty so fucked up<br>
+                    If you feel so walked on<br>
+                    So painful so pissed off<br>
+                    You're not the only one<br>
+                    Refusing to go down<br>
+                    You're not the only one<br>
+                    So get up</p>
+                    
+                    <p>Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot</p>
+                    
+                    <p>If you feel so empty<br>
+                    So used up, so let down<br>
+                    If you feel so angry<br>
+                    Just get up</p>
+                    
+                    <p>Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot<br>
+                    Let's start a riot, a riot<br>
+                    Let's start a riot</p></i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Riot.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 4 -->
+        <div class="song">
+            <img src="https://i.scdn.co/image/ab67616d0000b2739dcf31d6b5eb82fa24de783a" alt="One-X Album Cover">
+            <h3 onclick="toggleLyrics(this)">Never Too Late</h3>
+            <p><strong>Álbum:</strong> One-X</p>
+            <p><strong>Fecha de lanzamiento:</strong> 13 de junio de 2006</p>
+            <div class="lyrics">
+                <p><i><p>This world will never be<br>
+                    What I expected<br>
+                    And if I don't belong<br>
+                    Who would have guessed it<br>
+                    I will not leave alone<br>
+                    Everything that I own<br>
+                    To make you feel like it's not too late<br>
+                    It's never too late</p>
+                    
+                    <p>Even if I say<br>
+                    It'll be alright<br>
+                    Still I hear you say<br>
+                    You want to end your life<br>
+                    Now and again we try<br>
+                    To just stay alive<br>
+                    Maybe we'll turn it around<br>
+                    'Cause it's not too late<br>
+                    It's never too late</p>
+                    
+                    <p>No one will ever see<br>
+                    This side reflected<br>
+                    And if there's something wrong<br>
+                    Who would have guessed it<br>
+                    And I have left alone<br>
+                    Everything that I own<br>
+                    To make you feel like<br>
+                    It's not too late<br>
+                    It's never too late</p>
+                    
+                    <p>Even if I say<br>
+                    It'll be alright<br>
+                    Still I hear you say<br>
+                    You want to end your life<br
+                    </p></i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Never Too Late.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 5 -->
+        <div class="song">
+            <img src="https://i.scdn.co/image/ab67616d0000b2739dcf31d6b5eb82fa24de783a" alt="One-X Album Cover">
+            <h3 onclick="toggleLyrics(this)">Pain</h3>
+            <p><strong>Álbum:</strong> One-X</p>
+            <p><strong>Fecha de lanzamiento:</strong> 13 de junio de 2006</p>
+            <div class="lyrics">
+                <p><i><p>Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all</p>
+                    
+                    <p>You're sick of feeling numb<br>
+                    You're not the only one<br>
+                    I'll take you by the hand<br>
+                    And I'll show you a world that you can understand<br>
+                    This life is filled with hurt<br>
+                    When happiness doesn't work<br>
+                    Trust me and take my hand<br>
+                    When the lights go out you will understand</p>
+                    
+                    <p>Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all<br>
+                    Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all</p>
+                    
+                    <p>Anger and agony<br>
+                    Are better than misery<br>
+                    Trust me I've got a plan<br>
+                    When the lights go off you will understand</p>
+                    
+                    <p>Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all<br>
+                    Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing<br>
+                    Rather feel pain</p>
+                    
+                    <p>I know (I know I know I know I know)<br>
+                    That you're wounded<br>
+                    You know (You know you know you know you know)<br>
+                    That I'm here to save you<br>
+                    You know (You know you know you know you know)<br>
+                    I'm always here for you<br>
+                    I know (I know I know I know I know)<br>
+                    That you'll thank me later</p>
+                    
+                    <p>Pain, without love<br>
+                    Pain, can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all<br>
+                    Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all<br>
+                    Pain, without love<br>
+                    Pain, I can't get enough<br>
+                    Pain, I like it rough<br>
+                    'Cause I'd rather feel pain than nothing at all<br>
+                    Rather feel pain than nothing at all<br>
+                    Rather feel pain</p></i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Pain.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 6 -->
+        <div class="song">
+            <img src="https://upload.wikimedia.org/wikipedia/en/6/68/Life_starts_now.jpg" alt="Life Starts Now Album Cover">
+            <h3 onclick="toggleLyrics(this)">The Good Life</h3>
+            <p><strong>Álbum:</strong> Life Starts Now</p>
+            <p><strong>Fecha de lanzamiento:</strong>22 de septiembre de 2009</p>
+            <div class="lyrics">
+                <p><i><p>The good life is what I need<br>
+                    Too many people stepping over me<br>
+                    The only thing that's been on my mind<br>
+                    Is the one thing I need before I die</p>
+                    
+                    <p>All I want is a little of the good life<br>
+                    All I need<br>
+                    Is to have a good time<br>
+                    Ohhhh, the good life<br>
+                    All I want is a little of the good life<br>
+                    All I need<br>
+                    Is to have a good time<br>
+                    Ohhhh, the good life<br>
+                    (The good life)</p>
+                    
+                    <p>I don't really know who I am<br>
+                    It's time for me to take a stand<br>
+                    I need a change and I need it fast<br>
+                    I know that any day could be the last</p>
+                    
+                    <p>All I want is a little of the good life<br>
+                    All I need<br>
+                    Is to have a good time<br>
+                    Ohhhh, the good life<br>
+                    All I want is a little of the good life<br>
+                    All I need<br>
+                    Is to have a good time<br>
+                    Ohhhh, the good life</p>
+                    
+                    <p>Hold on, hold on<br>
+                    I always wanted it this way (You never wanted it this way)<br>
+                    Hold up, hold up<br>
+                    I always wanted it this way (You didn't ask for it this way)<br>
+                    I always wanted it this way</p>
+                    
+                    <p>All I want is a little of the good life<br>
+                    All I need<br>
+                    Is to have a good time<br>
+                    Ohhhh, the good life<br>
+                    All I want is a little of the good life<br>
+                    All I need<br>
+                    Is to have a good time<br>
+                    Ohhhh, the good life<br>
+                    (The good life)</p>
+                    </i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - The Good Life.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 7 -->
+        <div class="song">
+            <img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Three_Days_Grace_Human.jpg" alt="Human Album Cover">
+            <h3 onclick="toggleLyrics(this)">Painkiller</h3>
+            <p><strong>Álbum:</strong> Human</p>
+            <p><strong>Fecha de lanzamiento:</strong> 31 de marzo de 2015</p>
+            <div class="lyrics">
+                <p><i><p>You know you need a fix when you fall down<br>
+                    You know you need to find a way<br>
+                    To get you through another day</p>
+                    
+                    <p>Let me be the one to numb you out<br>
+                    Let me be the one to hold you<br>
+                    Never gonna let you get away</p>
+                    
+                    <p>The shoulder you cry on<br>
+                    The dose that you die on</p>
+                    
+                    <p>I, I can be your painkiller, killer, killer<br>
+                    You'll love me 'til it's all over, over<br>
+                    'Cause I'm the shoulder you cry on<br>
+                    The dose that you die on<br>
+                    I, I can be your painkiller, killer, killer</p>
+                    
+                    <p>I know what you want so desperately<br>
+                    You know I'll give you one for free<br>
+                    Forever you're coming back to me<br>
+                    Now, I'm gonna give you what you need</p>
+                    
+                    <p>'Cause I know what you fiend on and what you lean on<br>
+                    And what you lean on</p>
+                    
+                    <p>The shoulder you cry on<br>
+                    The dose that you die on</p>
+                    
+                    <p>I, I can be your painkiller, killer, killer<br>
+                    You'll love me 'til it's all over, over<br>
+                    'Cause I'm the shoulder you cry on<br>
+                    The dose that you die on<br>
+                    I, I can be your painkiller, killer, killer</p>
+                    
+                    <p>Did you find another cure?<br>
+                    Did you find another cure?</p>
+                    
+                    <p>I, I can be your painkiller, killer, killer<br>
+                    You'll love me 'til it's all over, over<br>
+                    'Cause I'm the shoulder you cry on<br>
+                    The dose that you die on<br>
+                    I, I can be your painkiller, killer, killer<br>
+                    Painkiller</p>
+                    </i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Painkiller (Live).mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 8 -->
+        <div class="song">
+            <img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Three_Days_Grace_Human.jpg" alt="Human Album Cover">
+            <h3 onclick="toggleLyrics(this)">I Am Machine</h3>
+            <p><strong>Álbum:</strong> Human</p>
+            <p><strong>Fecha de lanzamiento:</strong> 31 de marzo de 2015</p>
+            <div class="lyrics">
+                <p><i><p>Here's to being human<br>
+                    All the pain and suffering<br>
+                    There's beauty in the bleeding<br>
+                    At least you feel something</p>
+                    
+                    <p>I wish I knew what it was like<br>
+                    To care enough to carry on<br>
+                    I wish I knew what it was like<br>
+                    To find a place where I belong, but</p>
+                    
+                    <p>I am machine, I never sleep<br>
+                    I keep my eyes wide open<br>
+                    I am machine, a part of me<br>
+                    Wishes I could just feel something<br>
+                    I am machine, I never sleep<br>
+                    Until I fix what's broken<br>
+                    I am machine, a part of me<br>
+                    Wishes I could just feel something</p>
+                    
+                    <p>Here's to being human<br>
+                    Taking it for granted<br>
+                    The highs and lows of living<br>
+                    To getting second chances</p>
+                    
+                    <p>I wish I knew what it was like<br>
+                    To care about what's right or wrong<br>
+                    I wish someone could help me find<br>
+                    Find a place where I belong, but</p>
+                    
+                    <p>I am machine, I never sleep<br>
+                    I keep my eyes wide open<br>
+                    I am machine, a part of me<br>
+                    Wishes I could just feel something<br>
+                    I am machine, I never sleep<br>
+                    Until I fix what's broken<br>
+                    I am machine, a part of me<br>
+                    Wishes I could just feel something</p>
+                    
+                    <p>It wasn't supposed to be this way<br>
+                    We were meant to feel the pain<br>
+                    I don't like what I am becoming<br>
+                    Wish I could just feel something</p>
+                    
+                    <p>I am machine, I never sleep<br>
+                    I keep my eyes wide open<br>
+                    I am machine, a part of me<br>
+                    Wishes I could just feel something<br>
+                    I am machine, I never sleep<br>
+                    Until I fix what's broken<br>
+                    I am machine, a part of me<br>
+                    Wishes I could just feel something</p>
+                    </i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - I Am Machine.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    
+        <!-- Canción 9 -->
+        <div class="song">
+            <img src="https://upload.wikimedia.org/wikipedia/en/6/68/Life_starts_now.jpg" alt="Life Starts Now Album Cover">
+            <h3 onclick="toggleLyrics(this)">Break</h3>
+            <p><strong>Álbum:</strong> Life Starts Now</p>
+            <p><strong>Fecha de lanzamiento:</strong> 22 de septiembre de 2009</p>
+            <div class="lyrics">
+                <p><i><p>Tonight, my head is spinning<br>
+                    I need something to pick me up<br>
+                    I've tried, but nothing is working<br>
+                    I won't stop, I won't say I've had enough</p>
+                    
+                    <p>Tonight, I start the fire<br>
+                    Tonight, I break away</p>
+                    
+                    <p>Break away from everybody<br>
+                    Break away from everything<br>
+                    If you can't stand the way this place is<br>
+                    Take yourself to higher places</p>
+                    
+                    <p>At night I feel like a vampire<br>
+                    It's not right, but I just can't give it up<br>
+                    I'll try to get myself higher<br>
+                    Let's go, we're gonna light it up</p>
+                    
+                    <p>Tonight, we start the fire<br>
+                    Tonight, we break away</p>
+                    
+                    <p>Break away from everybody<br>
+                    Break away from everything<br>
+                    If you can't stand the way this place is<br>
+                    Take yourself to higher places</p>
+                    
+                    <p>If you can't stand the way this place is<br>
+                    Take yourself to higher places</p>
+                    
+                    <p>Break away from everybody<br>
+                    Break away from everything<br>
+                    If you can't stand the way this place is<br>
+                    Take yourself to higher places</p>
+                    
+                    <p>Higher places<br>
+                    To higher places<br>
+                    Higher places<br>
+                    Take yourself to higher places</p>
+                    </i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Break.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+
+        <!-- Canción 10 -->
+        <div class="song">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/6b/67/1f/6b671f4f-106b-9a41-e297-68ab4a492a16/dj.dztjnlku.jpg/1200x1200bb.jpg" alt="Three Days Grace Album Cover">
+            <h3 onclick="toggleLyrics(this)">Just Like You</h3>
+            <p><strong>Álbum:</strong> Three Days Grace</p>
+            <p><strong>Fecha de lanzamiento:</strong> 22 de julio de 2003</p>
+            <div class="lyrics">
+                <p><i><p>I could be mean<br>
+                    I could be angry<br>
+                    You know I could be just like you<br>
+                    I could be fake<br>
+                    I could be stupid<br>
+                    You know I could be just like you</p>
+                    
+                    <p>You thought you were standing beside me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you (just like you)</p>
+                    
+                    <p>You thought you were there to guide me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you (just like you)</p>
+                    
+                    <p>You thought you were there to guide me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you</p>
+                    
+                    <p>I could be cold<br>
+                    I could be ruthless<br>
+                    You know I could be just like you<br>
+                    I could be weak<br>
+                    I could be senseless<br>
+                    You know I could be just like you</p>
+                    
+                    <p>You thought you were standing beside me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you (just like you)</p>
+                    
+                    <p>You thought you were there to guide me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you (just like you)</p>
+                    
+                    <p>You thought you were there to guide me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you</p>
+                    
+                    <p>On my own<br>
+                    'Cause I can't take living with you<br>
+                    I'm alone<br>
+                    So I won't turn out like you want me to</p>
+                    
+                    <p>You thought you were standing beside me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you (just like you)</p>
+                    
+                    <p>You thought you were there to guide me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you (just like you)</p>
+                    
+                    <p>You thought you were there to guide me<br>
+                    You were only in my way<br>
+                    You're wrong if you think that I'll be just like you</p>
+                    
+                    <p>I could be mean<br>
+                    I could be angry<br>
+                    You know I could be just like you</p>
+                    </i></p>
+            </div>
+            <video width="100%" height="315" controls>
+                <source src="videos_d/Three Days Grace - Just Like You.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    </section>
+    <footer> By Alejandro Reyes</footer>
+    <script>
+function toggleLyrics(element) {
+    const parent = element.parentElement; // Contenedor principal de la canción
+    const lyrics = parent.querySelector(".lyrics"); // Selecciona el contenedor de lyrics
+
+    if (lyrics.style.display === "block") {
+        lyrics.style.display = "none"; // Oculta las lyrics
+    } else {
+        lyrics.style.display = "block"; // Muestra las lyrics
+    }
+}
+    </script>
+</body>
+</html>

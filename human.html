@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Days Grace - Life Start Now</title>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #000000, #180202);
+    color: #f5f5f5;
+    margin: 0;
+    padding: 0 40px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #f5f5f5;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff3232;
+    border-bottom: 2px solid #ff3232;
+}
+
+main {
+    padding-top: 100px;
+}
+
+#album-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.album-cover {
+    max-width: 250px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+#album-info ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-size: 1rem;
+    color: #f5f5f5;
+}
+
+#album-info ul li {
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+#tracklist {
+    text-align: center;
+    margin-top: 50px;
+    transition: margin-top 0.5s ease;
+}
+
+#tracklist h2 {
+    color: #ff3232;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+#tracklist ul {
+    list-style: none;
+    padding: 0;
+}
+
+#tracklist ul li {
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(26, 26, 26, 0.9);
+    padding: 15px 20px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.song-name {
+    font-size: 1.1rem;
+    color: #ff3232;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.song-name:hover {
+    color: #ffffff;
+}
+
+button {
+    background-color: #3a0000;
+    color: #ffffff;
+    border: 2px solid #ff3232;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #ff3232;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.7);
+}
+
+.lyrics-container {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background-color: rgba(26, 26, 26, 0.9);
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    color: #f5f5f5;
+    font-size: 0.9rem;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease-in-out;
+    width: 90%;
+    max-width: 600px;
+}
+
+.lyrics-container.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#video-container {
+    display: none;
+    margin-top: 10px;
+    margin-left: 10px;
+    width: 300px;
+    background-color: #000;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    text-align: center;
+    position: relative;
+    float: right;
+}
+
+#video-player {
+    width: 100%;
+    height: auto;
+    border: none;
+}
+
+#video-container.open + #tracklist {
+    margin-top: 200px;
+}
+
+#tracklist-container {
+    transition: margin-top 0.3s ease;
+}
+
+footer {
+    background-color: #1a1a1a;
+    text-align: center;
+    color: #bbbbbb;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    border-top: 5px solid #ff3232;
+}
+/* 🌐 Estilos responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+    body {
+        padding: 0 20px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    #album-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .album-cover {
+        max-width: 90%;
+    }
+
+    #tracklist ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    #video-container {
+        float: none;
+        width: 100%;
+        margin: 20px 0 0 0;
+    }
+
+    .lyrics-container {
+        width: 100%;
+    }
+}
+
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="discografia.html">Discografía</a></li>
+        <li><a href="destacadas.html">Canciones Populares</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Sección de Portada e Información -->
+    <section id="album-info">
+        <img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Three_Days_Grace_Human.jpg"
+             alt="Portada del álbum Human"
+             class="album-cover">
+        <ul>
+          <li><strong>Nombre del Álbum:</strong> Human</li>
+          <li><strong>Fecha de aparición:</strong> 31 Marzo 2015</li>
+          <li><strong>Label:</strong> RCA Records</li>
+          <li><strong>Producido por:</strong> Gavin Brown</li>
+          <li><strong>Estilo Musical:</strong> Alternative Rock</li>
+        </ul>
+    </section>
+  
+    <section id="tracklist">
+        <h2>Lista de Canciones</h2>
+    
+        <ul>
+            <li>
+                <span class="song-name" onclick="toggleLyrics('human-race-lyrics')">1. Human Race (04:09)</span>
+                <button data-video-src="videos/Human_Race.mp4">Reproducir</button>
+            </li>
+            <div id="human-race-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('painkiller-lyrics')">2. Painkiller (02:59)</span>
+                <button data-video-src="videos/Painkiller.mp4">Reproducir</button>
+            </li>
+            <div id="painkiller-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('fallen-angel-lyrics')">3. Fallen Angel (03:20)</span>
+                <button data-video-src="videos/Fallen_Angel.mp4">Reproducir</button>
+            </li>
+            <div id="fallen-angel-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('landmine-lyrics')">4. Landmine (03:25)</span>
+                <button data-video-src="videos/Landmine.mp4">Reproducir</button>
+            </li>
+            <div id="landmine-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('tell-me-why-lyrics')">5. Tell Me Why (03:22)</span>
+                <button data-video-src="videos/Tell_Me_Why.mp4">Reproducir</button>
+            </li>
+            <div id="tell-me-why-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('i-am-machine-lyrics')">6. I Am Machine (03:20)</span>
+                <button data-video-src="videos/I_Am_Machine.mp4">Reproducir</button>
+            </li>
+            <div id="i-am-machine-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('so-what-lyrics')">7. So What (02:57)</span>
+                <button data-video-src="videos/So_What.mp4">Reproducir</button>
+            </li>
+            <div id="so-what-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('car-crash-lyrics')">8. Car Crash (03:51)</span>
+                <button data-video-src="videos/Car_Crash.mp4">Reproducir</button>
+            </li>
+            <div id="car-crash-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('nothings-fair-in-love-and-war-lyrics')">9. Nothing's Fair in Love and War (03:44)</span>
+                <button data-video-src="videos/Nothings_Fair_In_Love_And_War.mp4">Reproducir</button>
+            </li>
+            <div id="nothings-fair-in-love-and-war-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('one-too-many-lyrics')">10. One too Many (02:41)</span>
+                <button data-video-src="videos/One_Too_Many.mp4">Reproducir</button>
+            </li>
+            <div id="one-too-many-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('the-end-is-not-the-answer-lyrics')">11. The End Is Not the Answer (03:29)</span>
+                <button data-video-src="videos/The_End_Is_Not_The_Answer.mp4">Reproducir</button>
+            </li>
+            <div id="the-end-is-not-the-answer-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('the-real-you-lyrics')">12. The Real You (04:05)</span>
+                <button data-video-src="videos/The_Real_You.mp4">Reproducir</button>
+            </li>
+            <div id="the-real-you-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+
+            <li>
+                <span class="song-name" onclick="toggleLyrics('every-other-weekend-lyrics')">13. Every Other Weekend (03:40)</span>
+                <button data-video-src="videos/Every_Other_Weekend.mp4">Reproducir</button>
+            </li>
+            <div id="every-other-weekend-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+        </ul>
+    
+        <div id="video-container">
+            <video id="video-player" controls>
+                <source src="" type="video/mp4">
+                Tu navegador no soporta este formato de video.
+            </video>
+        </div>
+    </section>
+</main>
+
+  <footer></p>
+  </footer>
+
+  <script>
+    // Función para mostrar/ocultar letras
+    function toggleLyrics(id) {
+        const lyrics = document.getElementById(id);
+        lyrics.classList.toggle('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('button[data-video-src]');
+        const videoContainer = document.getElementById('video-container'); // Contenedor global del video
+        const videoPlayer = document.getElementById('video-player'); // Reproductor dentro del contenedor
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const li = button.closest('li'); // Encuentra el <li> correspondiente
+                const videoSrc = button.getAttribute('data-video-src'); // Obtiene la fuente del video
+
+                // Verifica si ya se está mostrando el video debajo de este <li>
+                if (videoContainer.style.display === 'block' && videoContainer.previousElementSibling === li) {
+                    // Si ya está visible y pertenece a este botón, ocúltalo
+                    videoPlayer.pause(); // Pausa el video
+                    videoPlayer.currentTime = 0; // Reinicia el video
+                    videoContainer.style.display = 'none'; // Oculta el contenedor
+                } else {
+                    // Si no está visible, o está asociado a otro botón
+                    videoPlayer.pause(); // Pausa cualquier video previo
+                    videoPlayer.currentTime = 0; // Reinicia el video
+
+                    // Actualiza la fuente del video
+                    videoPlayer.querySelector('source').src = videoSrc; // Cambia la fuente del video
+                    videoPlayer.load(); // Recarga el reproductor
+
+                    // Mueve el contenedor de video justo debajo del <li> correspondiente
+                    li.insertAdjacentElement('afterend', videoContainer);
+
+                    // Muestra el contenedor y reproduce el video
+                    videoContainer.style.display = 'block';
+                    videoPlayer.play(); // Reproduce automáticamente
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

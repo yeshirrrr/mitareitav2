@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Days Grace - Life Start Now</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* Estilo general para el cuerpo */
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #000000, #180202);
+    color: #f5f5f5;
+    margin: 0;
+    padding: 0 40px;
+}
+
+/* Navbar fija */
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #f5f5f5;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff3232;
+    border-bottom: 2px solid #ff3232;
+}
+
+/* Contenido principal */
+main {
+    padding-top: 100px;
+}
+
+/* Estilo para la sección de portada e información */
+#album-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.album-cover {
+    max-width: 250px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+#album-info ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-size: 1rem;
+    color: #f5f5f5;
+}
+
+#album-info ul li {
+    margin-bottom: 10px;
+    font-family: 'Roboto', sans-serif;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Estilo para la sección de la lista de canciones */
+#tracklist {
+    text-align: center;
+    margin-top: 50px;
+    transition: margin-top 0.5s ease; /* Transición suave para el desplazamiento */
+}
+
+
+#tracklist h2 {
+    color: #ff3232;
+    text-transform: uppercase;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+#tracklist ul {
+    list-style: none;
+    padding: 0;
+}
+
+#tracklist ul li {
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(26, 26, 26, 0.9);
+    padding: 15px 20px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.song-name {
+    font-size: 1.1rem;
+    color: #ff3232;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.song-name:hover {
+    color: #ffffff;
+}
+
+button {
+    background-color: #3a0000;
+    color: #ffffff;
+    border: 2px solid #ff3232;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #ff3232;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.7);
+}
+
+/* Estilo para la barra de letras */
+.lyrics-container {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: rgba(26, 26, 26, 0.9);
+    color: #f5f5f5;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+footer {
+    background-color: #1a1a1a;
+    text-align: center;
+    color: #bbbbbb;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    border-top: 5px solid #ff3232;
+}
+
+/* Estilo para la lista de canciones */
+#tracklist ul {
+    list-style: none;
+    padding: 0;
+}
+
+#tracklist ul li {
+    display: block;
+    margin-bottom: 20px;
+}
+
+#tracklist ul li {
+    display: block;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(26, 26, 26, 0.9);
+    padding: 15px 20px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Título de canción */
+.song-name {
+    font-size: 1.1rem;
+    color: #ff3232;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.song-name:hover {
+    color: #ffffff;
+}
+
+/* Botón Reproducir */
+button {
+    background-color: #3a0000;
+    color: #ffffff;
+    border: 2px solid #ff3232;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #ff3232;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.7);
+}
+
+.lyrics-container {
+    display: none;
+    margin: 5px 0 0 0;
+    padding: 10px 15px;
+    background-color: rgba(26, 26, 26, 0.9);
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    color: #f5f5f5;
+    font-size: 0.9rem;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease-in-out;
+    width: 90%;
+    max-width: 600px;
+}
+
+.lyrics-container.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#video-container {
+    display: none; /* El video se muestra cuando se activa */
+    margin-top: 10px; /* Espaciado desde el botón */
+    margin-left: 10px; /* Empuja el video hacia la derecha */
+    width: 300px; /* Tamaño fijo para el ancho del video */
+    background-color: #000; /* Fondo negro */
+    border: 2px solid #ffffff; /* Marco blanco */
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Sombra ligera */
+    padding: 10px; /* Espaciado interno */
+    text-align: center; /* Centrado dentro del contenedor */
+    position: relative; /* Relativo para que no interfiera con el flujo */
+    float: right; /* Mantén el video a la derecha */
+}
+
+#tracklist-container {
+    transition: margin-top 0.3s ease; /* Animación para el desplazamiento suave */
+}
+
+
+
+#video-player {
+    width: 100%;
+    height: auto;
+    border: none;
+}
+
+/* Nueva animación para mover la lista de canciones hacia abajo cuando se activa el video */
+#video-container.open + #tracklist {
+    margin-top: 200px; /* Ajusta el valor para mover más o menos */
+}
+
+@media (max-width: 1024px) {
+    body {
+        padding: 0 20px;
+    }
+
+    #album-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .album-cover {
+        max-width: 70%;
+    }
+
+    #album-info ul {
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    #tracklist ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #video-container {
+        float: none;
+        width: 80%;
+        margin: 20px auto 0 auto;
+    }
+
+    button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 10px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        font-size: 0.85rem;
+    }
+
+    .album-cover {
+        max-width: 90%;
+    }
+
+    #album-info ul {
+        font-size: 0.85rem;
+    }
+
+    #tracklist h2 {
+        font-size: 1.3rem;
+    }
+
+    #tracklist ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .song-name {
+        font-size: 1rem;
+    }
+
+    .lyrics-container {
+        font-size: 0.85rem;
+        padding: 10px;
+        width: 100%;
+    }
+
+    #video-container {
+        float: none;
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    button {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}
+
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="discografia.html">Discografía</a></li>
+        <li><a href="destacadas.html">Canciones Populares</a></li>
+    </ul>
+  </nav>
+
+  <main>
+       <!-- Sección de Portada e Información -->
+    <section id="album-info">
+        <img src="https://upload.wikimedia.org/wikipedia/en/6/68/Life_starts_now.jpg" 
+             alt="Portada del álbum One-X" 
+             class="album-cover">
+        <ul>
+          <li><strong>Nombre del Álbum:</strong> Life Start Now</li>
+          <li><strong>Fecha de aparición:</strong> 18 Septiembre 2009</li>
+          <li><strong>Label:</strong> Jive Records</li>
+          <li><strong>Producido por:</strong> Howard Benson</li>
+          <li><strong>Estilo Musical:</strong> Alternative Metal</li>
+        </ul>
+      </section>
+  
+      <section id="tracklist">
+        <h2>Lista de Canciones</h2>
+    
+        <ul>
+            <li>
+                <span class="song-name" onclick="toggleLyrics('bitter-taste-lyrics')">1. Bitter Taste (04:00)</span>
+                <button data-video-src="videos/Bitter_Taste.mp4">Reproducir</button>
+            </li>
+            <div id="bitter-taste-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('break-lyrics')">2. Break (03:13)</span>
+                <button data-video-src="videos/Break.mp4">Reproducir</button>
+            </li>
+            <div id="break-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('world-so-cold-lyrics')">3. World So Cold (04:03)</span>
+                <button data-video-src="videos/World_So_Cold.mp4">Reproducir</button>
+            </li>
+            <div id="world-so-cold-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('lost-in-you-lyrics')">4. Lost in You (03:52)</span>
+                <button data-video-src="videos/Lost_in_You.mp4">Reproducir</button>
+            </li>
+            <div id="lost-in-you-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('the-good-life-lyrics')">5. The Good Life (02:53)</span>
+                <button data-video-src="videos/The_Good_Life.mp4">Reproducir</button>
+            </li>
+            <div id="the-good-life-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('no-more-lyrics')">6. No More (03:45)</span>
+                <button data-video-src="videos/No_More.mp4">Reproducir</button>
+            </li>
+            <div id="no-more-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('last-to-know-lyrics')">7. Last to Know (03:27)</span>
+                <button data-video-src="videos/Last_to_Know.mp4">Reproducir</button>
+            </li>
+            <div id="last-to-know-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('someone-who-cares-lyrics')">8. Someone Who Cares (04:52)</span>
+                <button data-video-src="videos/Someone_Who_Cares.mp4">Reproducir</button>
+            </li>
+            <div id="someone-who-cares-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('bully-lyrics')">9. Bully (03:38)</span>
+                <button data-video-src="videos/Bully.mp4">Reproducir</button>
+            </li>
+            <div id="bully-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('without-you-lyrics')">10. Without You (03:33)</span>
+                <button data-video-src="videos/Without_You.mp4">Reproducir</button>
+            </li>
+            <div id="without-you-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('goin-down-lyrics')">11. Goin' Down (03:05)</span>
+                <button data-video-src="videos/Goin_Down.mp4">Reproducir</button>
+            </li>
+            <div id="goin-down-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+    
+            <li>
+                <span class="song-name" onclick="toggleLyrics('life-starts-now-lyrics')">12. Life Starts Now (03:08)</span>
+                <button data-video-src="videos/Life_Starts_Now.mp4">Reproducir</button>
+            </li>
+            <div id="life-starts-now-lyrics" class="lyrics-container">
+                <p>*Letra de la canción próximamente disponible*</p>
+            </div>
+        </ul>
+    
+        <div id="video-container">
+            <video id="video-player" controls>
+                <source src="" type="video/mp4">
+                Tu navegador no soporta este formato de video.
+            </video>
+        </div>
+    </section>
+  </main>
+
+  <footer></p>
+  </footer>
+
+  <script>
+    // Función para mostrar/ocultar letras
+    function toggleLyrics(id) {
+        const lyrics = document.getElementById(id);
+        lyrics.classList.toggle('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('button[data-video-src]');
+        const videoContainer = document.getElementById('video-container'); // Contenedor global del video
+        const videoPlayer = document.getElementById('video-player'); // Reproductor dentro del contenedor
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const li = button.closest('li'); // Encuentra el <li> correspondiente
+                const videoSrc = button.getAttribute('data-video-src'); // Obtiene la fuente del video
+
+                // Verifica si ya se está mostrando el video debajo de este <li>
+                if (videoContainer.style.display === 'block' && videoContainer.previousElementSibling === li) {
+                    // Si ya está visible y pertenece a este botón, ocúltalo
+                    videoPlayer.pause(); // Pausa el video
+                    videoPlayer.currentTime = 0; // Reinicia el video
+                    videoContainer.style.display = 'none'; // Oculta el contenedor
+                } else {
+                    // Si no está visible, o está asociado a otro botón
+                    videoPlayer.pause(); // Pausa cualquier video previo
+                    videoPlayer.currentTime = 0; // Reinicia el video
+
+                    // Actualiza la fuente del video
+                    videoPlayer.querySelector('source').src = videoSrc; // Cambia la fuente del video
+                    videoPlayer.load(); // Recarga el reproductor
+
+                    // Mueve el contenedor de video justo debajo del <li> correspondiente
+                    li.insertAdjacentElement('afterend', videoContainer);
+
+                    // Muestra el contenedor y reproduce el video
+                    videoContainer.style.display = 'block';
+                    videoPlayer.play(); // Reproduce automáticamente
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

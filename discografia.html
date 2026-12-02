@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discografía</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #1a1a1a;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #f5f5f5;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: #ff3232;
+            border-bottom: 2px solid #ff3232;
+        }
+
+        #discografia-title {
+            display: flex;
+            align-items: center;
+            margin: 140px 20px 40px 20px;
+            text-align: left;
+        }
+
+        #discografia-title a {
+            text-decoration: none;
+        }
+
+        #discografia-title a img {
+            width: 300px;
+            height: auto;
+            margin-right: 20px;
+        }
+
+        #discografia-title h2 {
+            font-size: 2.5rem;
+            color: #ff3232;
+            margin: 0;
+        }
+
+        .album-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 100px;
+            justify-items: center;
+            padding-top: 20px;
+            margin-bottom: 150px;
+        }
+
+        .album {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            text-align: center;
+            background-color: #000;
+            border: 2px solid #ff3232;
+            border-radius: 12px;
+            padding: 10px;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            opacity: 0.8;
+        }
+
+        .album:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px 5px #ff3232;
+            opacity: 1;
+        }
+
+        .album:active {
+            transform: scale(0.95);
+        }
+
+        .album .album-cover {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #000;
+            margin: auto;
+            display: block;
+        }
+
+        .album-name {
+            font-size: 1.1rem;
+            color: #fff;
+            margin: 10px auto;
+            font-weight: bold;
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .album a {
+            text-decoration: none;
+        }
+
+        .album .album-info {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            width: 240px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .album:hover .album-info {
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+    #discografia-title {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin: 120px 20px 30px 20px;
+    }
+
+    #discografia-title a img {
+        width: 80%;
+        margin: 0 0 15px 0;
+    }
+
+    #discografia-title h2 {
+        font-size: 2rem;
+    }
+
+    .album-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 60px;
+    }
+
+    .album {
+        width: 240px;
+        height: 240px;
+    }
+
+    .album .album-cover {
+        width: 200px;
+        height: 200px;
+    }
+
+    .album-name {
+        font-size: 1rem;
+        max-width: 200px;
+    }
+
+    .album .album-info {
+        width: 200px;
+    }
+
+    nav a {
+        margin: 0 15px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+
+    nav a {
+        margin: 8px 10px;
+        font-size: 0.85rem;
+    }
+
+    #discografia-title h2 {
+        font-size: 1.7rem;
+    }
+
+    .album-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-bottom: 80px;
+    }
+
+    .album {
+        width: 90%;
+        height: auto;
+        padding-bottom: 20px;
+    }
+
+    .album .album-cover {
+        width: 100%;
+        height: auto;
+    }
+
+    .album-name {
+        font-size: 1rem;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .album .album-info {
+        position: static;
+        transform: none;
+        margin-top: 10px;
+        width: 100%;
+        display: block;
+    }
+}
+
+        
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="discografia.html">Discografía</a>
+        <a href="destacadas.html">Canciones Populares</a>
+    </nav>
+    <section id="discografia-title">
+        <a href="index.html">
+            <img src="https://images.tmstor.es/threedaysgrace/head_bg.png?id=6ffee6c88f4f326fa45d5cd2fe7b175f" alt="Logo de Three Days Grace">
+        </a>
+        <h2>Discografía</h2>
+    </section>
+    <section class="album-container">
+        <div class="album">
+            <a href="tdg.html" class="album-button">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/6b/67/1f/6b671f4f-106b-9a41-e297-68ab4a492a16/dj.dztjnlku.jpg/1200x1200bb.jpg" alt="Three Days Grace Album Cover" class="album-cover">
+                <div class="album-name">Three Days Grace</div>
+                <span class="album-info">Fecha de creación: 2003 | Canciones: 13</span>
+            </a>
+        </div>
+        <div class="album">
+            <a href="onex.html" class="album-button">
+                <img src="https://i.scdn.co/image/ab67616d0000b2739dcf31d6b5eb82fa24de783a" alt="One-X Album Cover" class="album-cover">
+                <div class="album-name">One-X</div>
+                <span class="album-info">Fecha de creación: 2006 | Canciones: 13</span>
+            </a>
+        </div>
+        <div class="album">
+            <a href="lifestartnow.html" class="album-button">
+                <img src="https://upload.wikimedia.org/wikipedia/en/6/68/Life_starts_now.jpg" alt="Life Starts Now Album Cover" class="album-cover">
+                <div class="album-name">Life Starts Now</div>
+                <span class="album-info">Fecha de creación: 2009 | Canciones: 12</span>
+            </a>
+        </div>
+        <div class="album">
+            <a href="human.html" class="album-button">
+                <img src="https://upload.wikimedia.org/wikipedia/en/1/1b/Three_Days_Grace_Human.jpg" alt="Human Album Cover" class="album-cover">
+                <div class="album-name">Human</div>
+                <span class="album-info">Fecha de creación: 2015 | Canciones: 13</span>
+            </a>
+        </div>
+        <div class="album">
+            <a href="#discografia" class="album-button">
+                
+                <div class="album-name">Próximamente</div>
+                <span class="album-info">De momento faltan 5 álbumes de la banda</span>
+            </a>
+        </div>
+    </section>
+    <footer> By Alejandro Reyes</footer>
+</body>
+</html>

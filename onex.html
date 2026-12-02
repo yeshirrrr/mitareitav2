@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Days Grace - One-X</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #000000, #180202);
+    color: #f5f5f5;
+    margin: 0;
+    padding: 0 40px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #f5f5f5;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff3232;
+    border-bottom: 2px solid #ff3232;
+}
+
+main {
+    padding-top: 100px;
+}
+
+#album-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.album-cover {
+    max-width: 250px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+#album-info ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-size: 1rem;
+    color: #f5f5f5;
+}
+
+#album-info ul li {
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+#tracklist {
+    text-align: center;
+    margin-top: 50px;
+    transition: margin-top 0.5s ease;
+}
+
+#tracklist h2 {
+    color: #ff3232;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+#tracklist ul {
+    list-style: none;
+    padding: 0;
+}
+
+#tracklist ul li {
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(26, 26, 26, 0.9);
+    padding: 15px 20px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.song-name {
+    font-size: 1.1rem;
+    color: #ff3232;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.song-name:hover {
+    color: #ffffff;
+}
+
+button {
+    background-color: #3a0000;
+    color: #ffffff;
+    border: 2px solid #ff3232;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #ff3232;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.7);
+}
+
+.lyrics-container {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background-color: rgba(26, 26, 26, 0.9);
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    color: #f5f5f5;
+    font-size: 0.9rem;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease-in-out;
+    width: 90%;
+    max-width: 600px;
+}
+
+.lyrics-container.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#video-container {
+    display: none;
+    margin-top: 10px;
+    margin-left: 10px;
+    width: 300px;
+    background-color: #000;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 10px;
+    text-align: center;
+    position: relative;
+    float: right;
+}
+
+#video-player {
+    width: 100%;
+    height: auto;
+    border: none;
+}
+
+#video-container.open + #tracklist {
+    margin-top: 200px;
+}
+
+#tracklist-container {
+    transition: margin-top 0.3s ease;
+}
+
+footer {
+    background-color: #1a1a1a;
+    text-align: center;
+    color: #bbbbbb;
+    padding: 15px 0;
+    font-size: 0.9rem;
+    border-top: 5px solid #ff3232;
+}
+
+/* 🌐 Estilos responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+    body {
+        padding: 0 20px;
+    }
+
+    /* 🔧 Navbar visible y ordenada, sin hamburguesa */
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    nav ul li {
+        margin: 5px 10px;
+    }
+
+    nav ul li a {
+        display: block;
+        text-align: center;
+        font-size: 0.95rem;
+        padding: 8px 12px;
+    }
+
+    /* 🔄 Disposición vertical del contenido */
+    #album-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .album-cover {
+        max-width: 90%;
+    }
+
+    #tracklist ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+@media (max-width: 768px) {
+
+    /* ...otros estilos... */
+
+    #video-container {
+        display: block;
+        width: 90%;
+        max-width: 480px;
+        margin: 20px auto 0 auto; /* Centrado horizontal */
+        background-color: #000; /* Fondo sólido */
+        border: 2px solid #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        padding: 10px;
+        text-align: center;
+        position: static; /* Asegura que esté en el flujo normal */
+    }
+
+    #video-container iframe {
+        width: 100%;
+        height: 240px;
+        border: none;
+        display: block;
+    }
+}
+
+
+
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="discografia.html">Discografía</a></li>
+        <li><a href="destacadas.html">Canciones Populares</a></li>
+    </ul>
+  </nav>
+
+  <main>
+       <!-- Sección de Portada e Información -->
+    <section id="album-info">
+        <img src="https://i.scdn.co/image/ab67616d0000b2739dcf31d6b5eb82fa24de783a" 
+             alt="Portada del álbum One-X" 
+             class="album-cover">
+        <ul>
+          <li><strong>Nombre del Álbum:</strong> One-X</li>
+          <li><strong>Fecha de aparición:</strong> 13 Junio 2006</li>
+          <li><strong>Label:</strong> Jive Records</li>
+          <li><strong>Producido por:</strong> Howard Benson</li>
+          <li><strong>Estilo Musical:</strong> Alternative Metal</li>
+        </ul>
+      </section>
+  
+    <section id="tracklist">
+        <h2>Lista de Canciones</h2>
+
+        <ul>
+          <li>
+            <span class="song-name" onclick="toggleLyrics('its-all-over-lyrics')">1. It's All Over (04:29)</span>
+            <button data-video-src="videos\It's All Over.mp4">Reproducir</button>    
+        </li>
+          
+          <div id="its-all-over-lyrics" class="lyrics-container">
+            <p><p>Your bottles' almost empty<br>
+                You know this can't go on<br>
+                Because of you my mind is always racing<br>
+                The needle's breaking your skin<br>
+                The scar is sinking in<br>
+                And now your trip begins but<br>
+                It's all over for<br>
+                It's all over for</p>
+                
+                <p>You<br>
+                For you<br>
+                When you're on the edge and falling off<br>
+                It's all over for you<br>
+                For you<br>
+                When you're on the edge and falling off<br>
+                It's all over</p>
+                
+                <p>I know what runs through your blood<br>
+                You do this all in vain<br>
+                Because of you my mind is always racing<br>
+                And it gets under my skin<br>
+                To see you giving it<br>
+                And now your trip begins but<br>
+                It's all over for<br>
+                It's all over for</p>
+                
+                <p>You<br>
+                For you<br>
+                When you're on the edge and falling off<br>
+                It's all over for you<br>
+                For you<br>
+                When you're on the edge and falling off<br>
+                It's all over</p>
+                
+                <p>And now you're dead inside<br>
+                Still you wonder why<br>
+                It's all over<br>
+                And now you're dead inside<br>
+                Still you wonder why<br>
+                It's all over</p>
+                
+                <p>And now you're dead inside<br>
+                Still you wonder why<br>
+                When you're on the edge and falling off<br>
+                It's all over for (You, for you)<br>
+                And now you're dead inside<br>
+                Still you wonder why<br>
+                When you're on the edge and falling off<br>
+                It's all over for (You, for you)<br>
+                And now you're dead inside<br>
+                Still you wonder why<br>
+                It's all over</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('pain-lyrics')">2. Pain (03:23)</span>
+            <button data-video-src="videos\Pain.mp4">Reproducir</button>
+          </li>
+           
+          <div id="pain-lyrics" class="lyrics-container">
+            <p><p>Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all</p>
+                
+                <p>You're sick of feeling numb<br>
+                You're not the only one<br>
+                I'll take you by the hand<br>
+                And I'll show you a world that you can understand<br>
+                This life is filled with hurt<br>
+                When happiness doesn't work<br>
+                Trust me and take my hand<br>
+                When the lights go out you will understand</p>
+                
+                <p>Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all<br>
+                Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all</p>
+                
+                <p>Anger and agony<br>
+                Are better than misery<br>
+                Trust me I've got a plan<br>
+                When the lights go off you will understand</p>
+                
+                <p>Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all<br>
+                Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing<br>
+                Rather feel pain</p>
+                
+                <p>I know (I know I know I know I know)<br>
+                That you're wounded<br>
+                You know (You know you know you know you know)<br>
+                That I'm here to save you<br>
+                You know (You know you know you know you know)<br>
+                I'm always here for you<br>
+                I know (I know I know I know I know)<br>
+                That you'll thank me later</p>
+                
+                <p>Pain, without love<br>
+                Pain, can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all<br>
+                Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all<br>
+                Pain, without love<br>
+                Pain, I can't get enough<br>
+                Pain, I like it rough<br>
+                'Cause I'd rather feel pain than nothing at all<br>
+                Rather feel pain than nothing at all<br>
+                Rather feel pain</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('animal-i-have-become-lyrics')">3. Animal I Have Become (03:51)</span>
+            <button data-video-src="videos\Animal I Have Become.mp4">Reproducir</button>
+          </li>
+          <div id="animal-i-have-become-lyrics" class="lyrics-container">
+            <p><p>I can't escape this hell<br>
+                So many times i've tried<br>
+                But i'm still caged inside<br>
+                Somebody get me through this nightmare<br>
+                I can't control myself</p>
+                
+                <p>So what if you can see the darkest side of me?<br>
+                No one will ever change this animal I have become<br>
+                Help me believe it's not the real me<br>
+                Somebody help me tame this animal<br>
+                (This animal, this animal)</p>
+                
+                <p>I can't escape myself<br>
+                (I can't escape myself)<br>
+                So many times i've lied<br>
+                (So many times i've lied)<br>
+                But there's still rage inside<br>
+                Somebody get me through this nightmare<br>
+                I can't control myself</p>
+                
+                <p>So what if you can see the darkest side of me?<br>
+                No one will ever change this animal I have become<br>
+                Help me believe it's not the real me<br>
+                Somebody help me tame this animal I have become<br>
+                Help me believe it's not the real me<br>
+                Somebody help me tame this animal</p>
+                
+                <p>Somebody help me through this nightmare<br>
+                I can't control myself<br>
+                Somebody wake me from this nightmare<br>
+                I can't escape this hell</p>
+                
+                <p>(This animal, this animal, this animal, this animal, this animal, this animal, this animal)</p>
+                
+                <p>So what if you can see the darkest side of me?<br>
+                No one will ever change this animal I have become<br>
+                Help me believe it's not the real me<br>
+                Somebody help me tame this animal I have become<br>
+                Help me believe it's not the real me<br>
+                Somebody help me tame this animal<br>
+                (This animal I have become)</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('never-too-late-lyrics')">4. Never Too Late (03:29)</span>
+            <button data-video-src="videos\Never Too Late.mp4">Reproducir</button>
+          </li>
+          <div id="never-too-late-lyrics" class="lyrics-container">
+            <p><p>This world will never be<br>
+                What I expected<br>
+                And if I don't belong<br>
+                Who would have guessed it<br>
+                I will not leave alone<br>
+                Everything that I own<br>
+                To make you feel like it's not too late<br>
+                It's never too late</p>
+                
+                <p>Even if I say<br>
+                It'll be alright<br>
+                Still I hear you say<br>
+                You want to end your life<br>
+                Now and again we try<br>
+                To just stay alive<br>
+                Maybe we'll turn it around<br>
+                'Cause it's not too late<br>
+                It's never too late</p>
+                
+                <p>No one will ever see<br>
+                This side reflected<br>
+                And if there's something wrong<br>
+                Who would have guessed it<br>
+                And I have left alone<br>
+                Everything that I own<br>
+                To make you feel like<br>
+                It's not too late<br>
+                It's never too late</p>
+                
+                <p>Even if I say<br>
+                It'll be alright<br>
+                Still I hear you say<br>
+                You want to end your life<br
+                </p></p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('on-my-own-lyrics')">5. On My Own (03:05)</span>
+            <button data-video-src="videos\On My Own.mp4">Reproducir</button>
+          </li>
+          <div id="on-my-own-lyrics" class="lyrics-container">
+            <p><p>I walk alone<br>
+                Think of home<br>
+                Memories of long ago<br>
+                No one knows I lost my soul long ago</p>
+                
+                <p>Lied too much<br>
+                She said that she's had enough<br>
+                Am I too much<br>
+                She said that she's had enough</p>
+                
+                <p>Standing on my own<br>
+                Remembering the one I left at home<br>
+                Forget about the life I used to know<br>
+                Forget about the one I left at home</p>
+                
+                <p>I need to run far away<br>
+                Can't go back to that place<br>
+                Like she told me<br>
+                I'm just a big disgrace</p>
+                
+                <p>Lied too much<br>
+                She said that she's had enough<br>
+                Am I too much<br>
+                She said that she's had enough</p>
+                
+                <p>Standing on my own<br>
+                Remembering the one I left at home<br>
+                Forget about the life I used to know<br>
+                Forget about the one I left at home<br>
+                So now I'm standing here alone<br>
+                I'm learning how to live life on my own</p>
+                
+                <p>Lied too much<br>
+                I think that I've had enough<br>
+                Am I too much<br>
+                She said that
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('riot-lyrics')">6. Riot (03:27)</span>
+            <button data-video-src="videos\Riot.mp4">Reproducir</button>
+          </li>
+          <div id="riot-lyrics" class="lyrics-container">
+            <p><p>If you feel so empty<br>
+                So used up, so let down<br>
+                If you feel so angry<br>
+                So ripped off so stepped on<br>
+                You're not the only one<br>
+                Refusing to back down<br>
+                You're not the only one<br>
+                So get up</p>
+                
+                <p>Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot</p>
+                
+                <p>If you feel so filthy<br>
+                So dirty so fucked up<br>
+                If you feel so walked on<br>
+                So painful so pissed off<br>
+                You're not the only one<br>
+                Refusing to go down<br>
+                You're not the only one<br>
+                So get up</p>
+                
+                <p>Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot</p>
+                
+                <p>If you feel so empty<br>
+                So used up, so let down<br>
+                If you feel so angry<br>
+                Just get up</p>
+                
+                <p>Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot<br>
+                Let's start a riot, a riot<br>
+                Let's start a riot</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('get-out-alive-lyrics')">7. Get Out Alive (04:22)</span>
+            <button data-video-src="videos\Get Out Alive.mp4">Reproducir</button>
+          </li>
+          <div id="get-out-alive-lyrics" class="lyrics-container">
+            <p>
+                <p>No time for goodbye he said<br>
+                As he faded away<br>
+                Don't put your life in someone's hands<br>
+                Their bound to steal it away<br>
+                Don't hide your mistakes<br>
+                'Cause they'll find you, burn you<br>
+                Then he said</p>
+                
+                <p>If you want to get out alive<br>
+                Run for your life<br>
+                If you want to get out alive<br>
+                Run for your life</p>
+                
+                <p>This is my last time she said<br>
+                As she faded away<br>
+                It's hard to imagine<br>
+                But one day you'll end up like me<br>
+                Then she said</p>
+                
+                <p>If you want to get out alive<br>
+                Run for your life<br>
+                If you want to get out alive<br>
+                Run for your life<br>
+                If you want to get out alive<br>
+                (If you want to get out alive)<br>
+                Run for your life (Life)<br>
+                If you want to get out alive<br>
+                (If you want to get out alive)<br>
+                Run for your life</p>
+                
+                <p>If I stay it won't be long<br>
+                Till I'm burning on the inside<br>
+                If I go I can only hope<br>
+                That I make it to the other side<br>
+                If you want to get out alive<br>
+                Run for your life<br>
+                If you want to get out alive<br>
+                Hold on for</p>
+                
+                <p>If you want to get out alive<br>
+                (If you want to get out alive)<br>
+                Run for your life<br>
+                If you want to get out alive<br>
+                (If you want to get out alive)<br>
+                Hold on for:</p>
+                
+                <p>If I stay, it won't be long<br>
+                Till I'm burning on the inside<br>
+                If I go I can only hope<br>
+                That I make it to the other side<br>
+                If I stay, it won't be long<br>
+                Till I'm burning on the inside<br>
+                If I go, if I go</p>
+                
+                <p>Burning on the inside<br>
+                Burning on the inside<br>
+                Burning on the inside</p>
+               </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('let-it-die-lyrics')">8. Let It Die (03:09)</span>
+            <button data-video-src="videos\Let It Die.mp4">Reproducir</button>
+          </li>
+          <div id="let-it-die-lyrics" class="lyrics-container">
+            <p><p>We had fire in our eyes<br>
+                In the beginning I<br>
+                Never felt so alive<br>
+                In the beginning you<br>
+                You blame me but<br>
+                It's not fair when you say that I didn't try<br>
+                I just don't want to hear it anymore</p>
+                
+                <p>I swear I never meant to let it die<br>
+                I just don't care about you anymore<br>
+                It's not fair when you say that I didn't try<br>
+                I just don't care about you anymore</p>
+                
+                <p>We had time on our side<br>
+                In the beginning we<br>
+                We had nothing to hide<br>
+                In the beginning you<br>
+                You blame me but<br>
+                It's not fair when you say that I didn't try<br>
+                I just don't want to hear it anymore</p>
+                
+                <p>I swear I never meant to let it die<br>
+                I just don't care about you anymore<br>
+                It's not fair when you say that I didn't try<br>
+                I just don't care about you anymore</p>
+                
+                <p>You say that I didn't try<br>
+                You say that I didn't try<br>
+                You say that I didn't try</p>
+                
+                <p>I swear I never meant to let it die<br>
+                I just don't care about you anymore<br>
+                It's not fair when you say that I didn't try<br>
+                I just don't care about you anymore<br>
+                I just don't care about you anymore<br>
+                I just don't care about you anymore<br>
+                I just don't care about you anymore<br>
+                I just don't care about you anymore</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('over-and-over-lyrics')">9. Over and Over (03:11)</span>
+            <button data-video-src="videos\Over and Over.mp4">Reproducir</button>
+          </li>
+          <div id="over-and-over-lyrics" class="lyrics-container">
+            <p><p>I feel it everyday it's all the same<br>
+                It brings me down but I'm the one to blame<br>
+                I've tried everything to get away<br>
+                So here I go again<br>
+                Chasing you down again<br>
+                Why do I do this?</p>
+                
+                <p>Over and over, over and over<br>
+                I fall for you<br>
+                Over and over, over and over<br>
+                I try not to</p>
+                
+                <p>It feels like everyday stays the same<br>
+                It's dragging me down and I can't pull away<br>
+                So here I go again<br>
+                Chasing you down again<br>
+                Why do I do this?</p>
+                
+                <p>Over and over, over and over<br>
+                I fall for you<br>
+                Over and over, over and over<br>
+                I try not to<br>
+                Over and over, over and over<br>
+                You make me fall for you<br>
+                Over and over, over and over<br>
+                You don't even try</p>
+                
+                <p>So many thoughts that I can't get out of my head<br>
+                I try to live without you, every time I do I feel dead<br>
+                I know what's best for me<br>
+                But I want you instead<br>
+                I'll keep on wasting all my time</p>
+                
+                <p>Over and over, over and over<br>
+                I fall for you<br>
+                Over and over, over and over<br>
+                I try not to<br>
+                Over and over, over and over<br>
+                You make me fall for you<br>
+                Over and over, over and over<br>
+                You don't even try to</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('time-of-dying-lyrics')">10. Time of Dying (03:08)</span>
+            <button data-video-src="videos\Time of Dying.mp4">Reproducir</button>
+          </li>
+          <div id="time-of-dying-lyrics" class="lyrics-container">
+            <p><p>On the ground I lay<br>
+                Motionless in pain<br>
+                I can see my life flashing before my eyes<br>
+                Dead I fall asleep<br>
+                Is this all a dream<br>
+                Wake me up, I'm living a nightmare</p>
+                
+                <p>I will not die (I will not die)<br>
+                I will survive</p>
+                
+                <p>I will not die, I'll wait here for you<br>
+                I feel alive, when you're beside me<br>
+                I will not die, I'll wait here for you<br>
+                In my time of dying</p>
+                
+                <p>On this bed I lay<br>
+                Losing everything<br>
+                I can see my life passing me by<br>
+                Was it all too much<br>
+                Or just not enough<br>
+                Wake me up, I'm living a nightmare</p>
+                
+                <p>I will not die (I will not die)<br>
+                I will survive</p>
+                
+                <p>I will not die, I'll wait here for you<br>
+                I feel alive, when you're beside me<br>
+                I will not die, I'll wait here for you<br>
+                In my time of dying</p>
+                
+                <p>I will not die, I'll wait here for you<br>
+                I feel alive, when you're beside me<br>
+                I will not die, I'll wait here for you<br>
+                In my time of dying<br>
+                I will not die, I'll wait here for you<br>
+                I feel alive, when you're beside me<br>
+                I will not die, I'll wait here for you<br>
+                In my time of dying</p>
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('gone-forever-lyrics')">11. Gone Forever (03:41)</span>
+            <button data-video-src="videos\Gone Forever.mp4">Reproducir</button>
+          </li>
+          <div id="gone-forever-lyrics" class="lyrics-container">
+            <p><p>Don't know what's going on<br>
+                Don't know what went wrong<br>
+                Feels like a hundred years I<br>
+                Still can't believe you're gone<br>
+                So I'll stay up all night<br>
+                With these bloodshot eyes<br>
+                While these walls surround me with the story of our life</p>
+                
+                <p>I feel so much better<br>
+                Now that you're gone forever<br>
+                I tell myself that I don't miss you at all<br>
+                I'm not lying, denying that I feel so much better now<br>
+                That you're gone forever</p>
+                
+                <p>Now things are coming clear<br>
+                And I don't need you here<br>
+                And in this world around me<br>
+                I'm glad you disappeared<br>
+                So I'll stay out all night<br>
+                Get drunk and fuck and fight<br>
+                Until the morning comes I'll<br>
+                Forget about our life</p>
+                
+                <p>I feel so much better<br>
+                Now that you're gone forever<br>
+                I tell myself that I don't miss you at all<br>
+                I'm not lying, denying that I feel so much better now<br>
+                That you're gone forever</p>
+                
+                <p>First time you screamed at me<br>
+                I should have made you leave<br>
+                I should have known it could be so much better<br>
+                I hope you're missing me<br>
+                I hope I've made you see<br>
+                That I'm gone forever</p>
+                
+                <p>And now it's coming clear<br>
+                That I don't need you here<br>
+                And in this world around me<br>
+                I'm glad you disappeared</p>
+                
+                <p>I feel so much better<br>
+                Now that you're gone forever<br>
+                I
+                </p>
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('one-x-lyrics')">12. One-X (04:47)</span>
+            <button data-video-src="videos\One X.mp4">Reproducir</button>
+          </li>
+          <div id="one-x-lyrics" class="lyrics-container">
+            <p>Do you think about<br>
+                Everything you've been through<br>
+                You never thought you'd be so depressed<br>
+                Are you wondering<br>
+                Is it life or death<br>
+                Do you think that there's no one like you</p>
+                
+                <p>We are<br>
+                We are<br>
+                We are<br>
+                We are the ones<br>
+                We get knocked down<br>
+                We get back up and stand above the crowd<br>
+                We are one<br>
+                We are the ones<br>
+                We get knocked down<br>
+                We get back up and stand above the crowd<br>
+                We are one</p>
+                
+                <p>The life I think about<br>
+                Is so much better than this<br>
+                I never thought I'd be stuck in this mess<br>
+                I'm sick of wondering<br>
+                Is it life or death<br>
+                I need to figure out who's behind me</p>
+                
+                <p>We are<br>
+                We are<br>
+                We are<br>
+                We are the ones<br>
+                We get knocked down<br>
+                We get back up and stand above the crowd<br>
+                We are one<br>
+                We are the ones<br>
+                We get knocked down<br>
+                We get back up and stand above the crowd<br>
+                We are one</p>
+                
+                <p>The life I think about<br>
+                Is so much better than this<br>
+                I never thought I'd be stuck in this mess<br>
+                I'm sick of wondering<br>
+                Is it life or death?</p>
+                
+                <p>We are the ones<br>
+                We get knocked down<br>
+                We get back up and stand above the crowd<br>
+                We are one<br>
+                We are the ones<br>
+                We get knocked down<br>
+                We get back up and stand above the crowd<br>
+                We are one</p>
+                
+                <p>We stand above the crowd<br>
+                We stand above the crowd<br>
+                We stand above the crowd (Crowd)<br>
+                (We stand) We stand above the crowd<br>
+                We stand above the crowd (We Stand)<br>
+                We stand above the crowd</p>
+                
+                <p>(We are the ones) We stand above the crowd<br>
+                (We get knocked down get back up) We stand above the crowd<br>
+                (We are the ones) We stand above the crowd<br>
+                (We get knocked down get back up) We stand above the crowd</p>
+                
+                <p>We stand above the crowd<br>
+                We stand above the crowd<br>
+                We stand above the crowd</p>
+                
+          </div>
+      
+          <li>
+            <span class="song-name" onclick="toggleLyrics('running-away-lyrics')">13. Running Away (04:01)</span>
+            <button data-video-src="videos\Running Away.mp4">Reproducir</button>
+          </li>
+          <div id="running-away-lyrics" class="lyrics-container">
+            <p>
+                <p>I'm thinking to myself<br>
+                That I've done something wrong<br>
+                That I've crossed the line<br>
+                Have you found out this time<br>
+                What led you to believe<br>
+                It's only you and me<br>
+                Do you see it in my eyes<br>
+                Have you found out this time</p>
+                
+                <p>You see right through me<br>
+                Cause you're running away<br>
+                You keep turning your back on me<br>
+                I tried so hard<br>
+                But you're running away<br>
+                Please dont turn your back on me</p>
+                
+                <p>I'm drinking by myself<br>
+                And oh, I'm going down<br>
+                But will you pick me up<br>
+                Will you leave me on the ground<br>
+                I led you to believe<br>
+                It's only you and me<br>
+                I can see it in your eyes<br>
+                That you found out this time</p>
+                
+                <p>You see right through me<br>
+                Cause you're running away<br>
+                You keep turning your back on me<br>
+                I tried so hard<br>
+                But you're running away<br>
+                Please dont turn your back on me</p>
+                
+                <p>Don't just turn and walk away<br>
+                I can learn from my mistakes<br>
+                Don't throw everything away</p>
+                
+                <p>You see right through me<br>
+                Cause you're running away<br>
+                You keep turning your back on me<br>
+                I tried so hard<br>
+                But you're running away<br>
+                But you're running away</p>
+                
+                <p>You see right through me<br>
+                Cause you're running away<br>
+                You keep turning your back on me<br>
+                I tried so hard<br>
+                But you're running away<br>
+                Please dont turn your back on me</p>
+               </p>
+          </div>
+
+          <div id="video-container">
+            <video id="video-player" controls>
+              <source src="" type="video/mp4">
+              Tu navegador no soporta este formato de video.
+            </video>
+          </div>
+
+        </ul>
+          
+      </section>
+  </main>
+
+  <footer></p>
+  </footer>
+
+  <script>
+    // Función para mostrar/ocultar letras
+    function toggleLyrics(id) {
+        const lyrics = document.getElementById(id);
+        lyrics.classList.toggle('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('button[data-video-src]');
+        const videoContainer = document.getElementById('video-container'); // Contenedor global del video
+        const videoPlayer = document.getElementById('video-player'); // Reproductor dentro del contenedor
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const li = button.closest('li'); // Encuentra el <li> correspondiente
+                const videoSrc = button.getAttribute('data-video-src'); // Obtiene la fuente del video
+
+                // Verifica si ya se está mostrando el video debajo de este <li>
+                if (videoContainer.style.display === 'block' && videoContainer.previousElementSibling === li) {
+                    // Si ya está visible y pertenece a este botón, ocúltalo
+                    videoPlayer.pause(); // Pausa el video
+                    videoPlayer.currentTime = 0; // Reinicia el video
+                    videoContainer.style.display = 'none'; // Oculta el contenedor
+                } else {
+                    // Si no está visible, o está asociado a otro botón
+                    videoPlayer.pause(); // Pausa cualquier video previo
+                    videoPlayer.currentTime = 0; // Reinicia el video
+
+                    // Actualiza la fuente del video
+                    videoPlayer.querySelector('source').src = videoSrc; // Cambia la fuente del video
+                    videoPlayer.load(); // Recarga el reproductor
+
+                    // Mueve el contenedor de video justo debajo del <li> correspondiente
+                    li.insertAdjacentElement('afterend', videoContainer);
+
+                    // Muestra el contenedor y reproduce el video
+                    videoContainer.style.display = 'block';
+                    videoPlayer.play(); // Reproduce automáticamente
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
